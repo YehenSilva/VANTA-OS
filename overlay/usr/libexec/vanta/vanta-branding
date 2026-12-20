@@ -1,0 +1,24 @@
+#!/bin/bash
+# Re-applies VANTA OS branding to /etc/os-release (fedora-release updates can reset it).
+VER=$(rpm -E %fedora)
+grep -q '^NAME="VANTA OS"' /etc/os-release 2>/dev/null && grep -q "VERSION_ID=$VER\$" /etc/os-release && exit 0
+rm -f /etc/os-release
+cat > /etc/os-release <<OS
+NAME="VANTA OS"
+VERSION="$VER"
+ID=fedora
+ID_LIKE=fedora
+VERSION_ID=$VER
+PRETTY_NAME="VANTA OS $VER"
+ANSI_COLOR="0;38;2;160;120;255"
+LOGO=vanta-logo
+CPE_NAME="cpe:/o:fedoraproject:fedora:$VER"
+DEFAULT_HOSTNAME="vanta"
+HOME_URL="https://github.com/YehenSilva/VANTA-OS"
+DOCUMENTATION_URL="https://github.com/YehenSilva/VANTA-OS#readme"
+SUPPORT_URL="https://github.com/YehenSilva/VANTA-OS/issues"
+BUG_REPORT_URL="https://github.com/YehenSilva/VANTA-OS/issues"
+VARIANT="Workstation"
+VARIANT_ID=workstation
+OS
+printf 'VANTA OS %s \\r (\\l)\n\n' "$VER" > /etc/issue

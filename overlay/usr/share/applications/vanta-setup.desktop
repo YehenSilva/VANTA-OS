@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=VANTA Setup
+Comment=Install NVIDIA driver, Chrome, VS Code, Spotify and more
+Exec=ptyxis -- /usr/bin/vanta-setup
+Icon=vanta-logo
+Terminal=false
+Type=Application
+Categories=System;Settings;

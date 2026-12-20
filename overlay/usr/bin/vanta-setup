@@ -1,0 +1,20 @@
+#!/bin/bash
+# VANTA Setup — optional extras that can't be shipped inside a public ISO
+# (proprietary licences) or that depend on your hardware.
+set -u
+if [ "$(id -u)" -ne 0 ]; then exec pkexec "$0" "$@"; fi
+if grep -q rd.live.image /proc/cmdline; then echo "Install VANTA OS first, then run VANTA Setup."; read -rp "Press Enter to close"; exit 0; fi
+ask() { if command -v gum >/dev/null; then gum confirm "$1"; else read -rp "$1 [y/N] " a; [[ $a =~ ^[Yy] ]]; fi; }
+echo -e "\e[38;2;160;120;255m\n  V A N T A   S e t u p\e[0m\n"
+
+if lspci | grep -qi 'vga.*nvidia\|3d.*nvidia'; then
+  ask "NVIDIA GPU found. Install the NVIDIA driver (RPM Fusion akmod)?" && \
+    dnf install -y akmod-nvidia xorg-x11-drv-nvidia-cuda && \
+    echo "Driver is building in the background; reboot in ~5 minutes."
+fi
+ask "Install Google Chrome?" && { dnf config-manager setopt google-chrome.enabled=1; dnf install -y google-chrome-stable; }
+ask "Install Visual Studio Code?" && dnf install -y code
+ask "Install Spotify and Figma (Snap)?" && { systemctl enable --now snapd.socket; ln -sfn /var/lib/snapd/snap /snap; sleep 5; snap install spotify; snap install figma-linux; }
+ask "Install ASUS ROG tools (asusctl, ROG Control Center)?" && dnf install -y asusctl asusctl-rog-gui && systemctl enable --now asusd
+ask "Install Steam?" && dnf install -y steam
+echo -e "\nAll done."; read -rp "Press Enter to close"

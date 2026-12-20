@@ -1,0 +1,10 @@
+[Unit]
+Description=Apply VANTA OS branding
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/vanta/vanta-branding
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=VANTA OS first boot: install Flatpak apps
+Wants=network-online.target
+After=network-online.target
+ConditionKernelCommandLine=!rd.live.image
+ConditionPathExists=!/var/lib/vanta/firstboot-done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/vanta/vanta-firstboot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

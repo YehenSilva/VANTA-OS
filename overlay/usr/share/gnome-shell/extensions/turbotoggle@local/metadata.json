@@ -1,0 +1,6 @@
+{
+  "uuid": "turbotoggle@local",
+  "name": "Turbo Toggle",
+  "description": "Quick Settings toggle for CPU turbo boost",
+  "shell-version": ["51"]
+}

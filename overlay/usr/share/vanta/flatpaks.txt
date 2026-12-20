@@ -1,0 +1,10 @@
+# Installed automatically from Flathub on the first boot of an installed system
+com.mattjakeman.ExtensionManager
+com.discordapp.Discord
+com.github.IsmaelMartinez.teams_for_linux
+com.jetbrains.IntelliJ-IDEA-Community
+com.rtosta.zapzap
+com.rustdesk.RustDesk
+org.openrgb.OpenRGB
+org.prismlauncher.PrismLauncher
+org.telegram.desktop

@@ -1,0 +1,4 @@
+out/
+*.iso
+*.iso.part*
+*.ext4

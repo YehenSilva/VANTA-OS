@@ -1,0 +1,6 @@
+#!/bin/bash
+# Runs once on an installed VANTA OS system (never in the live session).
+set -u
+flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+grep -vE '^\s*(#|$)' /usr/share/vanta/flatpaks.txt | xargs -r flatpak install --system -y --noninteractive flathub || true
+mkdir -p /var/lib/vanta && touch /var/lib/vanta/firstboot-done

@@ -1,0 +1,248 @@
+[org/gnome/desktop/interface]
+accent-color='slate'
+clock-format='24h'
+clock-show-date=true
+clock-show-seconds=false
+clock-show-weekday=false
+color-scheme='prefer-dark'
+cursor-size=24
+cursor-theme='MacTahoe-dark'
+enable-animations=true
+enable-hot-corners=false
+font-hinting='medium'
+gtk-theme='MacTahoe-Dark-alt'
+icon-theme='MacOS-Like-Dark'
+monospace-font-name='Adwaita Mono 11'
+show-battery-percentage=true
+text-scaling-factor=1.0
+toolkit-accessibility=false
+font-name='Inter Display 11'
+document-font-name='Inter 11'
+
+[org/gnome/desktop/peripherals/touchpad]
+two-finger-scrolling-enabled=true
+
+[org/gnome/desktop/wm/preferences]
+button-layout=':minimize,maximize,close'
+focus-mode='click'
+titlebar-font='Inter Display Bold 11'
+
+[org/gnome/mutter]
+edge-tiling=false
+focus-change-on-pointer-rest=true
+workspaces-only-on-primary=false
+
+[org/gnome/mutter/keybindings]
+toggle-tiled-left=@as []
+toggle-tiled-right=@as []
+
+[org/gnome/shell/extensions/appindicator]
+compact-mode-enabled=true
+icon-brightness=0.0
+icon-contrast=0.0
+icon-opacity=240
+icon-saturation=0.0
+icon-size=0
+legacy-tray-enabled=true
+tray-pos='right'
+
+[org/gnome/shell/extensions/blur-my-shell]
+settings-version=10
+
+[org/gnome/shell/extensions/blur-my-shell/applications]
+blur=true
+opacity=92
+pipeline='pipeline_liquid_glass'
+pipeline-auto-mode=false
+pipeline-dark='pipeline_default'
+pipeline-light='pipeline_default_light'
+
+[org/gnome/shell/extensions/blur-my-shell/coverflow-alt-tab]
+blur=false
+pipeline='pipeline_default'
+pipeline-dark='pipeline_default'
+pipeline-light='pipeline_default_light'
+
+[org/gnome/shell/extensions/blur-my-shell/dash-to-dock]
+pipeline='pipeline_default'
+pipeline-dark='pipeline_default'
+pipeline-light='pipeline_default_light'
+
+[org/gnome/shell/extensions/blur-my-shell/panel]
+pipeline='pipeline_default'
+pipeline-dark='pipeline_default'
+pipeline-light='pipeline_default_light'
+unblur-in-overview=true
+
+[org/gnome/shell/extensions/blur-my-shell/popup]
+blur=false
+
+[org/gnome/shell/extensions/blur-my-shell/screenshot]
+blur=false
+
+[org/gnome/shell/extensions/blur-my-shell/window-list]
+blur=false
+
+[org/gnome/shell/extensions/caffeine]
+cli-toggle=false
+indicator-position-max=4
+
+[org/gnome/shell/extensions/clipboard-history]
+toggle-shortcut=['<Alt>v']
+
+[org/gnome/shell/extensions/com/github/hermes83/compiz-windows-effect]
+friction=1.5
+mass=80.0
+maximize-effect=false
+preset='S'
+resize-effect=true
+speedup-factor-divider=6.0
+spring-k=1.0
+
+[org/gnome/shell/extensions/coverflowalttab]
+coverflow-preview-scaling-factor=0.78000000000000003
+coverflow-window-angle=80.0
+dash-to-dock-visibility-behavior='Show'
+dim-factor=0.98999999999999999
+easing-function='ease-linear'
+position='Top'
+preview-to-monitor-ratio=0.75
+switch-application-behaves-like-switch-windows=false
+switcher-background-color=(0.43529411764705883, 0.51372549019607838, 0.58823529411764708)
+switcher-looping-method='Carousel'
+switcher-style='Coverflow'
+
+[org/gnome/shell/extensions/dash2dock-lite]
+animation-bounce-frequency=0
+animation-bounce-height=0.75
+animation-fps=0
+animation-magnify=0.40000000000000002
+animation-rise=0.40000000000000002
+animation-rise-curve=0
+animation-spread=0.40000000000000002
+apps-icon=false
+apps-icon-front=false
+autohide-dash=true
+autohide-dodge=false
+autohide-speed=0.13
+blur-background=true
+blur-resolution=2
+border-color=(1.0, 1.0, 1.0, 0.37666666507720947)
+border-radius=2.3251231527093594
+border-thickness=1
+customize-label=true
+debug-visual=false
+dock-padding=1.0
+downloads-icon=false
+edge-distance=0.63636363636363646
+icon-border-radius=3.0
+icon-effect=0
+icon-effect-color=(0.0, 0.0, 0.0, 1.0)
+icon-resolution=2
+icon-size=0.19696969696969696
+icon-spacing=0.0
+items-pullout-angle=0.5
+label-border-color=(1.0, 1.0, 1.0, 0.49333333969116211)
+label-border-radius=6.0
+label-border-thickness=1
+lamp-app-animation=true
+msg-to-ext=''
+multi-monitor-preference=1
+open-app-animation=true
+panel-mode=false
+pressure-sense=false
+pressure-sense-sensitivity=0.33000000000000002
+running-indicator-style=1
+scroll-sensitivity=0.33000000000000002
+separator-thickness=1
+shrink-icons=true
+trash-icon=false
+
+[org/gnome/shell/extensions/just-perfection]
+accent-color-icon=false
+accessibility-menu=true
+activities-button=false
+alt-tab-window-preview-size=256
+animation=1
+calendar=false
+clock-menu=true
+clock-menu-position=1
+clock-menu-position-offset=9
+controls-manager-spacing-size=0
+dash=true
+double-super-to-appgrid=false
+invert-calendar-column-items=false
+keyboard-layout=true
+panel-button-padding-size=1
+panel-icon-size=0
+panel-indicator-padding-size=4
+panel-size=0
+power-icon=true
+quick-settings=true
+quick-settings-dark-mode=true
+startup-status=0
+switcher-popup-delay=false
+weather=false
+workspace-background-corner-size=0
+workspace-switcher-should-show=true
+workspace-thumbnail-to-main-view=false
+workspace-wrap-around=true
+
+[org/gnome/shell/extensions/tiling-assistant]
+activate-layout0=@as []
+activate-layout1=@as []
+activate-layout2=@as []
+activate-layout3=@as []
+auto-tile=@as []
+center-window=@as []
+debugging-free-rects=@as []
+debugging-show-tiled-rects=@as []
+default-move-mode=0
+dynamic-keybinding-behavior=0
+enable-tiling-popup=true
+focus-hint=0
+focus-hint-color='rgb(203,67,20)'
+import-layout-examples=false
+maximize-with-gap=true
+restore-window=['<Super>Down']
+search-popup-layout=@as []
+single-screen-gap=2
+tile-bottom-half=['<Super>KP_2']
+tile-bottom-half-ignore-ta=@as []
+tile-bottomleft-quarter=['<Super>KP_1']
+tile-bottomleft-quarter-ignore-ta=@as []
+tile-bottomright-quarter=['<Super>KP_3']
+tile-bottomright-quarter-ignore-ta=@as []
+tile-edit-mode=@as []
+tile-left-half=['<Super>Left', '<Super>KP_4']
+tile-left-half-ignore-ta=@as []
+tile-maximize=['<Super>Up', '<Super>KP_5']
+tile-maximize-horizontally=@as []
+tile-maximize-vertically=@as []
+tile-right-half=['<Super>Right', '<Super>KP_6']
+tile-right-half-ignore-ta=@as []
+tile-top-half=['<Super>KP_8']
+tile-top-half-ignore-ta=@as []
+tile-topleft-quarter=['<Super>KP_7']
+tile-topleft-quarter-ignore-ta=@as []
+tile-topright-quarter=['<Super>KP_9']
+tile-topright-quarter-ignore-ta=@as []
+tiling-popup-all-workspace=true
+toggle-always-on-top=@as []
+toggle-tiling-popup=@as []
+
+[org/gnome/shell/extensions/user-theme]
+name='WhiteSur-Dark'
+
+[org/gnome/shell]
+enabled-extensions=['user-theme@gnome-shell-extensions.gcampax.github.com', 'blur-my-shell@aunetx', 'compiz-windows-effect@hermes83.github.com', 'CoverflowAltTab@palatis.blogspot.com', 'dash2dock-lite@icedman.github.com', 'disable-unredirect@exeos', 'just-perfection-desktop@just-perfection', 'tiling-assistant@leleat-on-github', 'clipboard-history@manouchehr', 'settle-lockscreen@uofm-matt.github.io', 'turbotoggle@local', 'caffeine@patapon.info', 'appindicatorsupport@rgcjonas.gmail.com']
+favorite-apps=['org.gnome.Nautilus.desktop', 'org.gnome.Ptyxis.desktop', 'org.mozilla.firefox.desktop', 'org.gnome.Software.desktop', 'org.gnome.TextEditor.desktop', 'org.gnome.Settings.desktop', 'vanta-setup.desktop']
+
+[org/gnome/desktop/background]
+picture-uri='file:///usr/share/backgrounds/vanta/vanta-dark.jpg'
+picture-uri-dark='file:///usr/share/backgrounds/vanta/vanta-dark.jpg'
+picture-options='zoom'
+primary-color='#05060a'
+
+[org/gnome/desktop/screensaver]
+picture-uri='file:///usr/share/backgrounds/vanta/vanta-dark.jpg'
