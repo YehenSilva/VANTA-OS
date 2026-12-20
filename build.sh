@@ -30,7 +30,15 @@ fi
 
 # livemedia-creator needs SELinux permissive while it runs; restore afterwards.
 OLD_SE=$(getenforce 2>/dev/null || echo Disabled)
-cleanup() { [ "$OLD_SE" = Enforcing ] && setenforce 1 || true; }
+cleanup() {
+  [ "$OLD_SE" = Enforcing ] && setenforce 1 || true
+  if [ -d "$MNT/anaconda" ]; then
+    chmod -R a+rX "$MNT/anaconda" "$MNT/lmc.log" 2>/dev/null || true
+    if [ ! -f "$WORKDIR/out/$ISO_NAME" ]; then
+      echo ">> Build failed. Installer errors:"; grep -hiE 'error|traceback|exception|failed' "$MNT/anaconda/anaconda.log" "$MNT/anaconda/packaging.log" 2>/dev/null | tail -40
+    fi
+  fi
+}
 trap cleanup EXIT
 [ "$OLD_SE" = Enforcing ] && setenforce 0
 
@@ -38,16 +46,17 @@ trap cleanup EXIT
 mkdir -p "$MNT/ks"
 awk -v pk="$REPO_DIR/kickstart/packages.txt" '
   /^# ---- Packages carried over/ { print; while ((getline l < pk) > 0) print l; next } { print }
-' "$REPO_DIR/kickstart/vanta-os.ks" > "$MNT/ks/vanta-os-flat.ks"
+' "$REPO_DIR/kickstart/vanta-os.ks" | sed -e "s/\$releasever/${VERSION}/g" -e 's/\$basearch/x86_64/g' > "$MNT/ks/vanta-os-flat.ks"
 
-rm -rf "$MNT/result" "$MNT/tmp"; mkdir -p "$MNT/tmp" "$MNT/cache"
+rm -rf "$MNT/result" "$MNT/tmp" "$MNT/anaconda"; mkdir -p "$MNT/tmp" "$MNT/cache"
 
 podman run --rm --privileged --net=host --security-opt label=disable \
   -v /dev:/dev -v "$REPO_DIR":/vanta:ro -v "$MNT":/work \
   -v "$MNT/cache":/var/cache/libdnf5 \
   registry.fedoraproject.org/fedora:${VERSION} bash -euxc "
     dnf install -y --setopt=install_weak_deps=False lorax anaconda-tui anaconda-install-env-deps \
-       anaconda-live livesys-scripts dracut-live squashfs-tools xorriso grub2-tools-extra
+       anaconda-live livesys-scripts dracut-live squashfs-tools xorriso grub2-tools-extra \
+       policycoreutils selinux-policy-targeted
     livemedia-creator --no-virt --make-iso --iso-only \
       --ks /work/ks/vanta-os-flat.ks \
       --project 'VANTA OS' --releasever ${VERSION} --volid VANTA-OS-${VERSION} \
